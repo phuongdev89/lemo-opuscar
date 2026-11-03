@@ -59,3 +59,17 @@ manifest/result và mã thoát dùng chung: 0 đạt hoặc tắt; 1 fail/thiế
 2 lỗi. Giữ lịch sử thực trong qa.html, không ghi PASS cứng. Chỉ đầu vào hiện tại
 đã được duyệt mới có hiệu lực; sửa phần nào QA lại phần đó và ngữ cảnh liên quan.
 Đây là cổng agent bắt buộc thực hiện; chạy render/mux trực tiếp không tự gọi QA.
+
+## Cover là phạm vi QA riêng
+
+Khi bật QA, cover phải qua assets ở batch riêng sau khi tạo xong, trước giao
+phim; cover tạo sau mux không bị ép duyệt trước render video. Manifest dùng
+`"asset_kind": "cover"`, gồm ảnh cuối và bản nhỏ 320×180. Với phim Toán,
+công cụ nạp mục Cover của MATH-VIDEOS.md làm hợp đồng đánh giá: kiểm hướng
+mỹ thuật của kênh, hook, chữ ở ảnh nhỏ, tính trung thành và không lộ đáp án,
+cùng sáu kiểm tra hình ảnh. Nhân vật/bối cảnh phải theo từng đề: giữ đúng
+số lượng, vai trò và quan hệ; không mặc định robot, học sinh hay đảo bay.
+Không yêu cầu mascot hoặc cảnh cố định để đạt mỹ thuật 3D.
+Không ép cover theo style video, không yêu cầu
+cảnh giảng trong batch cover. Lưu hash ảnh root cuối và kết quả tương ứng;
+đổi ảnh sau PASS phải duyệt lại. PASS video không thay thế PASS cover.

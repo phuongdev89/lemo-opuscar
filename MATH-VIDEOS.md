@@ -378,52 +378,105 @@ Chọn lý do thực tế, không dùng `not-present` khi tool có sẵn. Script
 được tool built-in của host. `cover.result.json` ghi kết quả kỹ thuật;
 agent vẫn phải xem ảnh và ghi skill/provider thực tế cùng lý do fallback trong upload.md.
 
-Trước khi sinh ảnh, nghĩ **ba ý tưởng hook khác nhau** từ chính đề toán của
-phim; mỗi ý tưởng gồm: dữ kiện thật từ đề, câu hỏi cụ thể khiến người xem muốn
-biết đáp án, hành động/tương quan hình ảnh thể hiện câu hỏi đó, và tiêu đề
-ngắn (không bắt buộc). Chọn ý tưởng mạnh nhất và ghi lý do chọn. Hook phải thể
-hiện một câu hỏi, quan hệ bất ngờ hoặc thử thách **cụ thể**; tên chủ đề, chữ
-"bí ẩn" chung chung hay dấu hỏi trang trí một mình là chưa đủ. Không bịa dữ
-kiện, độ khó hay lời hứa để gây tò mò.
+### Hướng mỹ thuật và cách viết prompt cover
 
-Dùng prompt mẫu sau, chỉ điền `{{HOOK_SCENE}}` bằng ý tưởng đã chọn (gồm dữ
-kiện nguồn, câu hỏi người xem, nhân vật/đạo cụ/bối cảnh và quan hệ chưa được
-giải đáp):
+Mặc định theo hướng cover `k4-c11` mà chủ kênh đã chọn: hoạt hình 3D
+sách truyện cao cấp kiểu Pixar, vui tươi, thân thiện với học sinh tiểu học.
+Giữ chất tạo hình 3D cao cấp, biểu cảm tự nhiên khi có nhân vật, đạo cụ chính
+nổi bật, cảnh có chiều sâu, ánh sáng mềm ấm và màu sắc tươi, hài hòa. Bảng màu
+được chọn theo từng cảnh, không cố định san hô/mint/xanh trời/vàng. Đây là
+định hướng mỹ thuật, không sao chép ảnh hay dùng phim đã sản xuất làm thư viện
+tài nguyên.
 
+**Nhân vật và bối cảnh theo đề bài, không theo ảnh mẫu.** Không có mascot,
+robot, học sinh đeo kính, đảo bay hay phong cảnh mặc định. Đề nói bố con thì
+minh họa bố con; đề có hai hoặc ba nhân vật thì giữ đúng số lượng, vai trò và
+quan hệ cần thiết. Không tự thêm bạn đồng hành hoặc thay nhân vật trong đề
+bằng robot. Với đề thuần số, có thể dùng đạo cụ/cảnh trực quan không có người;
+chỉ thêm nhân vật khi hành động của họ giúp làm rõ hook. Chọn không gian phù
+hợp nội dung (nhà, sân chơi, cửa hàng, thiên nhiên…), không lặp cảnh fantasy
+vì ảnh mẫu đã dùng. Người dùng thích phong cách, không mặc định thích cùng
+nhân vật hoặc phong cảnh trong mọi cover.
+
+Cover có nhận diện riêng của kênh, độc lập với style của video. Không tự chuyển
+cover thành Swiss typography, Art Deco, bảng công thức hoặc slide chỉ vì video
+chọn style đó. Chỉ đổi hướng cover khi người dùng yêu cầu rõ ràng.
+
+Trước khi sinh ảnh, nghĩ **ba ý tưởng hook khác nhau** từ chính đề toán; mỗi
+ý tưởng gồm dữ kiện thật, câu hỏi cụ thể, nhân vật/hành động/đạo cụ/bối cảnh
+và tiêu đề dự kiến. Chọn ý tưởng mạnh nhất, ghi lý do. Khi có nhân vật, họ cần tương tác
+với thử thách (khám phá, chọn, ghép, so sánh…), không chỉ đứng cạnh bảng chữ.
+Số chủ đạo và dấu hỏi được dùng làm điểm nhấn, nhưng không thay thế toàn bộ
+ý tưởng. Không bịa dữ kiện, độ khó hoặc lời hứa để gây tò mò.
+
+Viết prompt theo cấu trúc sau; được điều chỉnh lời văn, không bắt buộc chép
+một mẫu cố định. Giữ các yêu cầu cốt lõi:
+
+1. Thumbnail YouTube ngang 16:9 cho kênh “Toán Olympic cùng con”.
+2. Hướng hoạt hình 3D; chọn nhân vật (nếu cần), biểu cảm và hành động theo
+   nội dung đề. Không có nhân vật/bạn đồng hành mặc định.
+3. Đạo cụ/số chủ đạo từ đề, quan hệ chưa được giải đáp; phân biệt trang trí
+   với dữ kiện, không thêm điều kiện toán học.
+4. Bối cảnh có chiều sâu, màu sáng vui, chất liệu và ánh sáng mềm ấm.
+5. Tiêu đề tiếng Việt là **một câu hỏi gọn**, có thể kèm nhãn TIMO/lớp.
+   Không ép giới hạn 3–5 từ. Không chép nguyên đề hay bảng dữ kiện; giữ điều
+   kiện quyết định ý nghĩa câu hỏi khi cần, nhưng không nhồi mọi điều kiện
+   lên ảnh. Nếu không thể rút gọn trung thành, đổi hook/hình minh họa.
+6. Một điểm nhìn chính, dễ hiểu ở 320×180; chữ đúng dấu, tương phản tốt,
+   cách mép an toàn; không đáp án, lời giải, công thức rối, khung worksheet,
+   watermark, nhãn kỹ thuật, bounding box hoặc transform handles.
+
+Ví dụ cấu trúc prompt (thay nội dung trong ngoặc bằng ý tưởng của bài):
+
+```text
+A vibrant, delightful premium 3D animated storybook math adventure thumbnail,
+Pixar-style, for Vietnamese elementary school children, 16:9.
+[Characters only if useful, matching the actual people, count, roles and
+relationships in the problem; expressions and actions staging its specific
+question. No default mascot or companion]. [Main props and key number, with
+an unresolved relationship; no invented mathematical conditions].
+[A coherent setting appropriate to this problem, with depth and a harmonious
+bright palette chosen for this scene]. Beautiful soft warm lighting.
+Warm, inviting, inspiring. Do not default to a robot or floating fantasy island.
+One clear Vietnamese title reading '[concise faithful question]', optional
+small TIMO/grade label. Clear composition and legible Vietnamese at 320x180.
+No answer, solution, full problem statement, cluttered equations, worksheet
+layout, watermark, production labels, bounding boxes or transform handles.
 ```
-Tạo thumbnail YouTube ngang 16:9 cho kênh "Toán Olympic cùng con".
-Ý TƯỞNG CẢNH: {{HOOK_SCENE}}
-Phong cách hoạt hình sách truyện cao cấp, thân thiện với trẻ em. Nhân vật
-biểu cảm rõ, đồ vật chính nổi bật; bối cảnh thật, mạch lạc, có chiều sâu,
-chất liệu và ánh sáng ấm. Bố cục dễ hiểu khi xem nhỏ trên điện thoại,
-tương phản tốt.
-Ưu tiên hook: hình phải thể hiện một câu hỏi, quan hệ bất ngờ hoặc thử thách
-CỤ THỂ từ dữ kiện thật trong Ý TƯỞNG CẢNH. Dùng hành động hoặc tương quan
-giữa đồ vật để người xem hiểu điều chưa được giải đáp ngay ở kích thước
-320×180. Khuôn mặt biểu cảm, bong bóng suy nghĩ và dấu hỏi chỉ hỗ trợ, không
-thay thế câu hỏi cụ thể. Nếu thêm chữ: chỉ một tiêu đề tiếng Việt ngắn 3–5
-từ làm rõ thử thách, đúng dấu, dễ đọc, cách mép an toàn; không chỉ gọi tên
-chủ đề/đồ vật hoặc viết "bí ẩn" chung chung. Không tự thêm lời hứa, độ khó
-hay dữ kiện để gây tò mò.
-Không đưa đáp án, lời giải, toàn bộ đề bài hoặc bảng dữ kiện. Không làm ảnh
-giống worksheet, slide bài giảng hay khung chữ. Không tự thêm điều kiện
-toán học.
-```
 
-Rà soát **ảnh thật** ở kích thước nhỏ (~320×180, thu nhỏ xem thử), không chỉ
-đọc prompt:
+### QA cover riêng: bắt buộc khi AI_QA_REQUIRED=true
 
-- Người xem nhận ra một câu hỏi cụ thể của chính đề này chỉ qua ảnh nhỏ? Ảnh
-  đẹp nhưng hook mơ hồ là **rơi** — chọn ý tưởng khác hoặc sinh lại hình.
-- Không lộ đáp án, phép giải hoàn chỉnh, kết quả khoanh tròn (cả hai chế độ;
-  với `guided` thì tuyệt đối).
-- Chữ trên ảnh (nếu có): đúng dấu tiếng Việt, đọc được ở ảnh nhỏ, cách mép
-  an toàn; AI vẽ sai dấu thì sinh lại hoặc bỏ chữ.
-- Số và đơn vị xuất hiện trên ảnh (nếu có) phải đúng với đề.
+Sau khi sinh cover, gửi **đúng ảnh cover cuối** và một bản thu nhỏ 320×180
+trong batch assets riêng, dùng manifest `"asset_kind": "cover"`; không gộp
+cảnh bài giảng. Công cụ nạp toàn văn quy tắc cover của mục này vào yêu cầu QA.
+QA phải kiểm cả hướng mỹ thuật và hook, không chỉ đúng đề/không lộ đáp án:
 
-Ghi vào cuối `upload.md` (mục "Cover"): ba ý tưởng, ý tưởng được chọn kèm lý
-do, **nguyên văn prompt** và provider đã dùng thật (`muse-image` hay
-`image-generate`, `api-image`, kèm lý do nếu đã fallback).
+- Có đúng hướng hoạt hình 3D thân thiện, nhân vật biểu cảm, màu sắc/ánh sáng
+  và cảnh có chiều sâu không? Không ép cover theo style của video.
+- Nhân vật, số lượng, vai trò, quan hệ và bối cảnh có phù hợp đề không?
+  Flag việc thay sai người trong đề hoặc thêm robot/bạn đồng hành không có
+  vai trò. Không đòi học sinh, robot, đảo bay hay bảng màu cố định để đạt style;
+  cảnh chỉ có đạo cụ vẫn hợp lệ khi làm rõ hook.
+- Ở ảnh nhỏ, cảnh/hành động/đạo cụ và tiêu đề có gợi đúng thử thách cụ thể
+  của bài không? Ảnh đẹp nhưng chỉ có chữ hoặc dấu hỏi chung chung chưa đạt.
+- Không lộ đáp án, lời giải hoặc thêm/sửa dữ kiện. Tiêu đề rút gọn vẫn đúng
+  nghĩa; không bắt chép toàn bộ đề để “đủ điều kiện”. Nếu hiểu sai thì đề xuất
+  câu hỏi gọn hoặc đổi cách minh họa.
+- Chữ đúng dấu, đọc được ở ảnh nhỏ, bố cục không chật; kiểm đủ sáu tiêu chí
+  hình ảnh và toàn khung/góc/mép như assets QA.
+- Batch cover không cần cảnh giảng hoặc bằng chứng đồng bộ narration;
+  không trả insufficient_evidence chỉ vì thiếu các cảnh ngoài phạm vi cover.
+
+Mỗi nhận xét cần bằng chứng từ ảnh thực tế. Prompt đúng không thay thế ảnh
+đạt. Lưu request/response, verdict và hash **cover.png cuối cùng** trong
+qa.html/coverage. Sửa, thay, crop hoặc ghi đè cover sau QA thì phải QA lại;
+PASS của ảnh cũ, PASS cảnh video hoặc final MP4 không duyệt cover mới.
+Lỗi vận hành QA phải dừng hỏi chủ theo FILM-QA.md. Không tự bỏ qua.
+
+Ghi cuối `project/upload.md` mục “Cover”: ba ý tưởng, ý tưởng được chọn và lý
+do, **nguyên văn prompt**, skill/gateway/model thực tế, lý do fallback,
+đường dẫn và kết quả QA khớp hash ảnh giao. Khi QA tắt, ghi rõ tự kiểm,
+không ghi AI QA PASS.
 
 ## Tiêu đề, mô tả, caption khi đăng (`upload.md`)
 

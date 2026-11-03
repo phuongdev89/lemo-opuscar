@@ -100,6 +100,22 @@ def prepare(manifest_path, stage, *, film_type="math"):
         fingerprints[manifest['video']] = video_hash(video)
         if not any(i.get('role', 'frame') == 'frame' for i in images):
             raise ValueError('Final QA requires at least one video frame')
+    is_cover = stage == 'assets' and (manifest.get('asset_kind') == 'cover' or
+        any('cover' in Path(i['path']).stem.lower() for i in images))
+    if is_cover and film_type == 'math':
+        if manifest.get('asset_kind') != 'cover':
+            raise ValueError('Cover QA requires asset_kind=cover and a separate cover-only batch')
+        rules = (ROOT / 'MATH-VIDEOS.md').read_text(encoding='utf-8')
+        section = rules.split('## Cover (thumbnail):', 1)[1].split('\n## ', 1)[0]
+        context['asset_kind'] = 'cover'
+        context['cover_contract'] = '## Cover (thumbnail):' + section
+        fingerprints['cover_contract'] = hashlib.sha256(context['cover_contract'].encode()).hexdigest()
+        context['scope_instruction'] = (
+            'Review only the supplied cover and thumbnail against cover_contract. '
+            'Cover art direction is independent of video style. Do not require lesson '
+            'frames or narration timing for this batch. Report explicit evidence and '
+            'issues for art direction, specific hook, thumbnail readability and fidelity. '
+            'Do not demand the full problem statement on the cover.')
     context['image_ids'] = [i['path'] for i in images]
     content = [{'type': 'text', 'text': json.dumps(context, ensure_ascii=False)}]
     if len({i['path'] for i in images}) != len(images):
