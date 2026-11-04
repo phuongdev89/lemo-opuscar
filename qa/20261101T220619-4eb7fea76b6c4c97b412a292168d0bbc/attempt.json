@@ -1,0 +1,8 @@
+{
+  "started_at": "2026-11-01T22:06:19.146662+00:00",
+  "stage": "assets",
+  "manifest": "qa-input-assets.json",
+  "model": "cx/gpt-6.1-sol",
+  "status": "finished",
+  "ended_at": "2026-11-01T22:06:19.147210+00:00"
+}

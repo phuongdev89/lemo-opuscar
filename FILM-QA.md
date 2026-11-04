@@ -1,5 +1,32 @@
 # QA cho mọi loại phim
 
+## QA gặp sự cố: dừng và hỏi chủ
+
+Quy tắc này ưu tiên hơn mọi hướng dẫn tự sửa lỗi/thử lại. Nếu QA timeout,
+error, sập, tiến trình chết, đứt kết nối hoặc không trả được kết quả dùng
+được, agent phải dừng sản xuất tại cổng hiện tại, giữ log và bằng chứng thật,
+báo lỗi ngắn gọn rồi hỏi chủ chọn đúng ba hướng:
+
+1. **Thử lại**: chỉ thực hiện sau khi chủ chọn; kiểm tra trạng thái job cũ
+   trước, không gửi trùng job đang chạy hoặc chưa rõ trạng thái.
+2. **Bỏ qua QA**: chỉ bỏ qua phạm vi chủ đã cho phép; ghi rõ waiver do chủ
+   quyết định trong report.html và qa.html, không ghi PASS và không tự mở
+   rộng quyền bỏ qua sang cổng/batch sau. Nếu phạm vi chưa rõ, hỏi lại.
+3. **QA thủ công**: giữ nguyên các bước của QA tự động (style → assets theo
+   batch → final trên MP4, cover riêng khi cần), cùng bằng chứng và checklist.
+   Làm đến bước/batch nào gửi tài liệu/ảnh và các mục cần kiểm tra của bước
+   đó cho chủ; dừng chờ chủ duyệt hoặc yêu cầu sửa rồi mới làm tiếp. Không
+   gom tất cả thành một lần hỏi cuối, không tự duyệt thay chủ. Ghi nguyên
+   quyết định thực tế và phạm vi duyệt trong qa.html.
+
+Không có câu trả lời thì chưa được retry, đổi công cụ/provider/model hay
+tiếp tục qua cổng. **Nghiêm cấm sửa `.env`, `.env.math`, mọi tệp env khác,
+hoặc override biến môi trường trong mọi nỗ lực xử lý/vượt lỗi QA**, kể cả
+đổi cờ `AI_QA_REQUIRED`, endpoint, key, model hay timeout. Chủ chọn bỏ qua
+QA cũng không cho phép sửa env: lưu quyết định riêng, giữ cấu hình nguyên.
+Thiếu/sai cấu hình phải báo chủ xử lý, không tự chỉnh. Lỗi nội dung có kết
+quả FAIL hợp lệ vẫn theo luồng sửa nội dung; không nhầm với sự cố vận hành.
+
 Áp dụng cho tất cả phim được sản xuất, mọi chủ đề, style và ngôn ngữ.
 Cấu hình hợp nhất theo từng key: biến môi trường → `.env` của repository.
 Riêng phim giải toán đọc `.env.math` **sau cùng**, kể cả cờ bật/tắt;
@@ -54,7 +81,14 @@ Phim giải toán dùng `--film-type math` hoặc lệnh tương thích `tools/m
 với manifest và toàn bộ yêu cầu riêng trong [MATH-VIDEOS.md](MATH-VIDEOS.md).
 Không áp giọng Minh Quân Pro, cấm nhạc, lớp hoặc chế độ giải toán lên phim thường.
 
-Mỗi batch tối đa 40 ảnh, không tự cắt bớt. Cơ chế hash, lưu từng request/response,
+Mỗi batch có giới hạn kỹ thuật tối đa 40 ảnh, không tự cắt bớt. Khi nhiều tệp,
+agent phải chia thành batch vừa phải: mặc định 4–8 ảnh/request, ít hơn nếu
+ảnh nhiều chi tiết hoặc tài liệu dài, để giảm nguy cơ timeout. Tách theo cảnh/
+bước giải, giữ ngữ cảnh cần thiết; mỗi batch lưu manifest và kết quả riêng.
+Lập bảng coverage gồm tệp/ảnh, hash, batch và verdict; chỉ PASS cả cổng khi
+mọi đầu vào bắt buộc đã được duyệt. Timeout không phải PASS; không tự gửi lại
+job chưa rõ trạng thái. Xem PRODUCTION-EFFICIENCY.md.
+Cơ chế hash, lưu từng request/response,
 manifest/result và mã thoát dùng chung: 0 đạt hoặc tắt; 1 fail/thiếu bằng chứng;
 2 lỗi. Giữ lịch sử thực trong qa.html, không ghi PASS cứng. Chỉ đầu vào hiện tại
 đã được duyệt mới có hiệu lực; sửa phần nào QA lại phần đó và ngữ cảnh liên quan.

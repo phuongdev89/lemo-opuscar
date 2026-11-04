@@ -40,6 +40,19 @@
 
 ## QA đủ phạm vi, tránh kiểm lặp
 
+- Khi có nhiều tệp/ảnh, bắt buộc chia thành các batch nhỏ theo cảnh hoặc bước
+  giải; mặc định 4–8 ảnh mỗi request, ít hơn nếu ảnh nhiều chữ, cần crop chi
+  tiết hoặc tài liệu dài. Không xem giới hạn kỹ thuật 40 ảnh là kích thước
+  khuyến nghị. Cân đối cả dung lượng ảnh và độ dài văn bản để giảm timeout.
+- Mỗi batch có manifest và request/response/result riêng. Giữ bảng coverage
+  liệt kê mọi tệp/ảnh bắt buộc, hash, batch và verdict; chỉ qua cổng khi đủ
+  toàn bộ phạm vi. Không bỏ bớt đầu vào hay dùng PASS một batch cho cả phim.
+  Khi timeout, error, crash, tiến trình chết hoặc mất kết nối, dừng tại cổng
+  QA và hỏi chủ chọn thử lại / bỏ qua QA / QA thủ công theo FILM-QA.md.
+  Không tự gửi lại, sửa công cụ rồi chạy lại, đổi route hay đi tiếp khi chưa
+  có câu trả lời. Nếu được chọn thử lại, xác minh job cũ đã kết thúc/thất bại
+  trước khi gửi; không gửi trùng job chưa rõ trạng thái. Nghiêm cấm sửa tệp
+  env hoặc override biến môi trường để khắc phục, tắt hay vượt QA.
 - Chỉ gọi AI khi `AI_QA_REQUIRED=true`. Style tham vấn ngắn ngay đầu;
   xử lý blocker/fix theo bằng chứng, suggestion không tự thành vòng sửa bắt buộc.
 - QA nội dung hoàn chỉnh trước full render. Gom lỗi vào một lượt sửa.

@@ -192,10 +192,20 @@ style; giữ style người dùng chọn, không tự thay bằng neon/Dark Keyn
 style khác vì các mặc định này. Không hỏi lại ở mỗi phim, chỉ đổi khi người dùng
 chỉ định rõ ngoại lệ cho phim đó.
 
-- **Giọng duy nhất: Minh Quân Pro**, preset VieNeu-TTS v3 Turbo. Truyền
-  chính xác `--voice "Minh Quân Pro"`; mọi dòng trong `lines.json` phải dùng
-  giọng này (hoặc không khai báo voice để nhận giá trị CLI). Không tự chuyển
-  sang giọng nam khác, voice clone hoặc provider khác khi lỗi/thiếu preset.
+- **Lời đọc tiếng Việt: Minh Quân Pro**, preset VieNeu-TTS v3 Turbo. Truyền
+  chính xác `--voice "Minh Quân Pro"`; các dòng tiếng Việt trong `lines.json`
+  phải dùng giọng này (hoặc không khai báo voice để nhận giá trị CLI). Không
+  tự chuyển sang giọng nam khác, voice clone hoặc provider khác khi lỗi/thiếu preset.
+- **Chỉ khi đọc đề bài bằng tiếng Anh mới dùng giọng tiếng Anh của Vbee.**
+  Các phần còn lại giữ Minh Quân Pro (VieNeu-TTS), kể cả từ/cụm tiếng Anh
+  trong lời giải thích hoặc đáp án. Không áp dụng Vbee cho mọi nội dung
+  tiếng Anh. Tách lời dẫn tiếng Việt và phần đề tiếng Anh thành các đoạn
+  audio riêng: lời dẫn dùng Minh Quân Pro, đề tiếng Anh dùng Vbee, rồi ghép
+  liên tục. Đọc skill `vbee-tts` trước khi dùng, áp dụng quy tắc hợp nhất cấu
+  hình của repo, ghi provider/giọng thực tế trong dữ liệu lời đọc và báo cáo,
+  cập nhật timeline theo audio cuối. Nếu Vbee thiếu cấu hình hoặc không khả
+  dụng khi cần đọc đề tiếng Anh, báo rõ blocker; không tự đổi provider.
+  Đây là ngoại lệ duy nhất cho quy tắc giọng Minh Quân Pro mặc định.
 - **Giải thích cặn kẽ và chậm rãi**: mỗi thao tác có lý do, có bước trung
   gian, diễn giải ký hiệu/đơn vị theo trình độ. Không rút gọn lời giải để ép
   thời lượng. Ngắt câu ngắn; chừa khoảng dừng để quan sát hình và suy nghĩ.
@@ -618,7 +628,7 @@ phim:
 
 ## Rà soát trước khi gọi TTS
 
-- Đúng giọng Minh Quân Pro trên mọi dòng, không có voice override khác?
+- Chỉ phần đọc đề bài bằng tiếng Anh dùng giọng tiếng Anh của Vbee; mọi phần còn lại dùng Minh Quân Pro, kể cả cụm tiếng Anh trong giải thích/đáp án?
 - Đã bố trí lời đọc chậm, ngắt nghỉ và giải thích từng bước cặn kẽ?
 - Đã bỏ toàn bộ nhạc/SFX của demo, chỉ giữ narration và khoảng lặng?
 - Style và hình thực tế không phải giấy trắng, worksheet hay bảng trắng?
