@@ -222,6 +222,19 @@ chỉ định rõ ngoại lệ cho phim đó.
   Bỏ bước tạo score/foley/SFX và mọi audio track từ demo; mix chỉ có lời đọc
   và khoảng lặng. Không sinh nhạc rồi chỉ giảm volume. Nghe MP4 cuối để xác
   nhận không sót track âm thanh phụ.
+- **Cấm sử dụng tất cả các phong cách 3D nặng nề cho video Toán**:
+  cấm tuyệt đối đề xuất hoặc sản xuất phim toán bằng các phong cách 3D WebGL/Three.js nặng nề,
+  đặc biệt là nhóm chất liệu PBR, đổ bóng lớn, khúc xạ, tán xạ ánh sáng, DoF và sa bàn 3D phức tạp:
+  `data-physical` (Data Physicalization), `glass` (Glass Product Render), `brick` (Brick Toy),
+  `tilt-shift` (Tilt-Shift Miniature), `low-poly` (Low-poly Isometric Island), `white-model` (Projection on White Model),
+  `lidar` (LiDAR Survey), `teardown` (Exploded Teardown).
+  Lý do: các phong cách này được thiết kế cho GPU rời; trên môi trường máy chủ/headless không có GPU phần cứng,
+  WebGL bị ép chạy giả lập phần mềm thuần CPU (Mesa llvmpipe) làm ngốn 100% CPU hàng giờ/hàng ngày,
+  dễ crash/timeout và không khả thi cho quy trình sản xuất liên tục.
+  Video Toán **chỉ được sử dụng các phong cách 2D, vector, canvas, SVG hoặc hoạt họa phẳng/bán phẳng nhẹ nhàng**
+  (ví dụ: `crayon` Crayon Picture Book, `swiss-motion` Swiss Motion Graphics, `watercolor` Watercolor Brush,
+  `blueprint` Blueprint, `isometric` Isometric Infographic, `midcentury` Mid-century Cartoon, `ukiyo-e` Ukiyo-e,
+  `chinese-ink` Chinese Ink Wash, `urban-sketch` Urban Sketch...).
 - **Mặc định không đề xuất bố cục giấy trắng hoặc bảng trắng** cho Toán: tránh
   `whiteboard` (Whiteboard Explainer), bố cục tờ giấy trắng/worksheet,
   trang vở trắng và slide nền trắng mô phỏng giấy/bảng trắng. Không đề xuất
